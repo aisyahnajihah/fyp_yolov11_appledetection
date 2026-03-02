@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Preview Image | CompostReady</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍎 CompostReady</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload</a>
+		<a href="/realtime">Real-Time</a>
+    </nav>
+</header>
+
+<section class="preview-section" style="text-align:center;">
+    <h1>Preview Image</h1>
+
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}"
+         class="preview-img"
+         style="display:block; margin: 20px auto; max-width: 420px;">
+
+    <form action="/detect" method="POST">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        <button type="submit" class="btn">Run Detection</button>
+    </form>
+
+	<form action="/upload" method="get" style="display:inline;">
+		<button class="btn">Upload Another Image</button>
+	</form>
+</section>
+
+</body>
+</html>

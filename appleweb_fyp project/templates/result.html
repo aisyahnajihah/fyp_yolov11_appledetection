@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detection Result | CompostReady</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍎 CompostReady</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload</a>
+		<a href="/realtime">Real-Time</a>
+    </nav>
+</header>
+
+<section class="result-section" style="text-align:center;">
+	<img src="{{ url_for('static', filename='results/' + result_image) }}"
+		alt="Detection Result"
+		class="result-img">
+    
+    <form action="/upload" method="get" style="display:inline;">
+		<button class="btn">Upload Another Image</button>
+	</form>
+
+</section>
+
+</body>
+</html>

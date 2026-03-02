@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CompostReady</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍎 CompostReady</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload</a>
+        <a href="/realtime">Real-Time</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>Welcome to <span>CompostReady</span></h1>
+		
+        <p>
+            Detecting the decomposition level of organic waste using YOLOV11n smart image detection.
+            Classify apples into <b>Fresh</b>, <b>Active Decay</b>, or <b>Remains</b>
+            using either uploaded images or real-time camera detection.
+        </p>
+
+        <!-- BUTTON GROUP -->
+        <div style="display: flex; gap: 15px; margin-top: 25px;">
+            <form action="/upload" method="get" style="display:inline;">
+				<button class="btn">📷 Image Upload Detection</button>
+			</form>
+
+			<form action="/realtime" method="get" style="display:inline;">
+				<button class="btn">🎥 Real-Time Camera Detection</button>
+			</form>
+
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="apple-box">
+			<img src="{{ url_for('static', filename='images/fresh.jpg') }}" alt="Fresh Apple">
+			<img src="{{ url_for('static', filename='images/active_decay.jpg') }}" alt="Active Decay Apple">
+			<img src="{{ url_for('static', filename='images/remains.jpg') }}" alt="Remains Apple">
+		</div>
+    </div>
+
+</section>
+	  
+<footer style="text-align: center; padding: 200px; font-size: 14px; color: #8a5a44;">
+    Created by <b>Aisyah Najihah</b> | Final Year Project
+</footer>
+
+</body>
+</html>

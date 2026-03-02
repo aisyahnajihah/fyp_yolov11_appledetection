@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Image | CompostReady</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍎 CompostReady</div>
+    <nav>
+        <a href="/">Home</a>
+		<a href="/realtime">Real-Time</a>
+    </nav>
+</header>
+
+<section class="upload-section">
+    <h1>Upload Apple Image</h1>
+	<h2>How to Use</h2>
+
+	<p style="max-width: 500px; margin: 10px auto 25px; line-height: 1.6;">
+        <b>Step 1:</b> <b>Drag and Drop</b> an apple image into the box below or click 
+        <b>Browse Image</b> to select a file from your device.<br><br>
+        <b>Step 2:</b> After selecting the image, click <b>Upload Image</b> to proceed to detection.
+    </p>
+
+    <form class="upload-box" action="/preview" method="POST" enctype="multipart/form-data">
+        <input type="file"
+               name="image"
+               id="imageUpload"
+               accept="image/png, image/jpeg"
+               hidden
+               required>
+
+	<label for="imageUpload" class="upload-area" id="drop-area">
+		<p id="upload-text"><b>Drag & Drop</b> your image here</p>
+		<p id="upload-subtext">Supported formats: PNG, JPEG</p>
+		<span>OR</span>
+		<div class="browse-btn">Browse Image</div>
+	</label>
+
+        <button type="submit" class="btn upload-btn">Upload Image</button>
+    </form>
+</section>
+
+<script>
+const dropArea = document.getElementById("drop-area");
+const fileInput = document.getElementById("imageUpload");
+const uploadText = document.getElementById("upload-text");
+const uploadSubtext = document.getElementById("upload-subtext");
+
+function showFileSelected(file) {
+    uploadText.innerHTML = "✅ <b>Image Selected</b>";
+    uploadSubtext.innerText = file.name;
+    uploadSubtext.style.color = "#2e7d32";
+}
+
+dropArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropArea.classList.add("highlight");
+});
+
+dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("highlight");
+});
+
+dropArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropArea.classList.remove("highlight");
+    fileInput.files = e.dataTransfer.files;
+    showFileSelected(e.dataTransfer.files[0]);
+});
+
+fileInput.addEventListener("change", () => {
+    if (fileInput.files.length > 0) {
+        showFileSelected(fileInput.files[0]);
+    }
+});
+</script>
+
+</body>
+</html>
